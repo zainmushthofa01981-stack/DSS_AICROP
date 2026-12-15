@@ -178,7 +178,7 @@ body #kForm{padding:12px}.s7 .two,.s7 .two,#kForm .supplyGrid{grid-template-colu
 <h2 class="phase"><span>01</span>Data Input</h2>
 <section class="section" id="kForm" hidden>
 <h2 id="region"></h2><div id="local" hidden><label>Nama daerah irigasi <input id="localName" class="field" maxlength="65" placeholder="Nama DI"></label><button type="button" class="secondary" id="cloneK">Salin input DI Kening</button><p class="notice">Isian awal adalah contoh Kening. Ganti luas, pasokan Q80, kalender, pilihan tanaman, biaya dan hasil yang tercermin dalam laba bersih, serta profil irigasi dengan data setempat.</p></div>
-<p id="baseline">Data awal mengikuti hasil perhitungan DI Kening, kalender K330.</p>
+<p id="baseline">Data awal mengikuti hasil perhitungan DI Kening, kalender penelitian.</p>
 <details open><summary>Cara menghitung untuk DI dengan karakteristik yang sama</summary>
 <p>Gunakan untuk irigasi aliran langsung tanpa tampungan antarperiode. Model memakai tiga musim tanam, 36 dasarian dan satu batas luas lahan fisik.</p>
 <ol><li>Ubah debit menjadi volume pasokan. A = Q80 (L/detik) × 86,4 × jumlah hari. Bila sudah dalam m³/dasarian, gunakan nilai tersebut langsung.</li>
@@ -197,10 +197,10 @@ body #kForm{padding:12px}.s7 .two,.s7 .two,#kForm .supplyGrid{grid-template-colu
 <label>Satuan Q80 <select id="kUnit"><option value="1">m³/dasarian</option><option value="86.4">L/detik</option><option value="86400">m³/detik</option></select></label>
 <p>Kolom tanaman berisi kebutuhan irigasi <b>m³/ha/dasarian</b> pada titik acuan Q80. Isi seluruh 36 baris, termasuk 0 untuk periode tanpa irigasi. Geser tabel ke kanan untuk melihat tanaman lain.</p>
 <div id="qplot"></div><div class="scroll"><table id="kWater"></table></div>
-<details><summary>Asal angka dan data pendukung</summary><p>Profil KK-09 berasal dari alokasi air Kening dibagi luas tanam. Sisa kebutuhan setelah KK-09 dialokasikan ke padi pada Desember III hingga Mei I dan ke semangka pada Mei II hingga Desember II. Nilai ini merupakan estimasi dari keluaran K330. Periksa terhadap tabel kebutuhan asli sebelum dipakai dalam disertasi.</p><p>Untuk menyusun profil baru, siapkan ETo, Kc per fase, hujan efektif, perkolasi, penggantian lapisan air, penyiapan lahan dan efisiensi jaringan. Gunakan jadwal penyiraman aktual untuk KK-09. Parameter tersebut tidak perlu diisi terpisah bila volume irigasi sudah tersedia.</p></details>
+<details><summary>Asal angka dan data pendukung</summary><p>Profil KK-09 berasal dari alokasi air Kening dibagi luas tanam. Sisa kebutuhan setelah KK-09 dialokasikan ke padi pada Desember III hingga Mei I dan ke semangka pada Mei II hingga Desember II. Nilai ini merupakan estimasi dari hasil penelitian. Periksa terhadap tabel kebutuhan asli sebelum dipakai dalam disertasi.</p><p>Untuk menyusun profil baru, siapkan ETo, Kc per fase, hujan efektif, perkolasi, penggantian lapisan air, penyiapan lahan dan efisiensi jaringan. Gunakan jadwal penyiraman aktual untuk KK-09. Parameter tersebut tidak perlu diisi terpisah bila volume irigasi sudah tersedia.</p></details>
 <p class="notice">LP menggunakan kalender terpilih. Basic memakai profil langsung. Intermediate dan Advanced menjalankan optimasi profil harian. Periksa jadwal khusus KK-09. Gunakan tombol pulihkan untuk mengembalikan contoh awal.</p>
 <div id="kConfirm" hidden><label><input type="checkbox" id="kReviewed"> Saya telah menyesuaikan profil air dengan kalender baru.</label></div>
-<div class="actions"><button id="kRun">Jalankan optimasi DI Kening</button><button class="secondary" id="kReset">Pulihkan data K330</button></div><p role="status" id="kMessage"></p></section>
+<div class="actions"><button id="kRun">Jalankan optimasi DI Kening</button><button class="secondary" id="kReset">Pulihkan data awal</button></div><p role="status" id="kMessage"></p></section>
 <section class="section" id="sourceData"><h2 id="locationTitle"></h2><p id="selectionInfo"></p><button id="copyData">Salin ke simulasi dan edit</button><p class="help">Mengganti isian simulasi dengan skenario ini. Hasil penelitian asli tetap tersimpan.</p><details><summary>Rincian pasokan Q80 per dasarian</summary><div class="scroll"><table id="supplyList"></table></div></details></section>
 <section class="section modepanel" id="generalInputs" hidden><h2>Simulasi LP • Data dapat diedit</h2>
 <p id="origin" class="notice"></p><p>Setiap musim berlangsung 12 dasarian tanpa tumpang tindih. Periksa pilihan di panel komoditas dan centang kombinasi yang diizinkan di tabel.</p>
@@ -222,7 +222,7 @@ body #kForm{padding:12px}.s7 .two,.s7 .two,#kForm .supplyGrid{grid-template-colu
  <h3 id="kkEquationHead">Kebutuhan air KK-09 (termasuk penyiraman awal)</h3><div class="math" id="kkEquation">V<sub>0</sub> = 8,333 m³/ha &nbsp; ; &nbsp; ∑<sub>k=1</sub><sup>3</sup> V<sub>k</sub> = 900 − V<sub>0</sub> = 891,667 m³/ha</div><div class="formula-desc">Jendela HST 10–15, 20–25, dan 36–42. Pembagian volume masing-masing kejadian merupakan asumsi simulasi. Status netto/bruto dan validitas lokal KK-09 belum dikonfirmasi.</div>
  </section>
  <section class="section"><h2>Audit kebutuhan dan sisa air per dasarian</h2><div class="scroll"><table id="waterTable"></table></div></section>
- <section class="section"><h2>Sumber dan batas penggunaan</h2><p>Kedua DI memakai solver LP yang sama. Profil awal direkonstruksi dari hasil Python K330. Penghitungan berlaku untuk kalender dan profil yang dimasukkan. Aplikasi tidak mencari ulang kalender terbaik. Unduh Excel sebelum menutup halaman.</p><div id="metadata" hidden></div></section>
+ <section class="section"><h2>Sumber dan batas penggunaan</h2><p>Kedua DI memakai solver LP yang sama. Profil awal direkonstruksi dari hasil Python. Penghitungan berlaku untuk kalender dan profil yang dimasukkan. Aplikasi tidak mencari ulang kalender terbaik. Unduh Excel sebelum menutup halaman.</p><div id="metadata" hidden></div></section>
 </div><!-- app-results -->
 </div><!-- app-layout -->
 </main>
@@ -376,7 +376,7 @@ function zipCRC(buf){let crc=0xFFFFFFFF;for(let i=0;i<buf.length;i++){crc^=buf[i
 function makeZip(files){let chunks=[],central=[],offset=0;const u16=n=>[n&255,(n>>8)&255],u32=n=>[n&255,(n>>8)&255,(n>>16)&255,(n>>24)&255];for(const [name,content] of files){let nm=enc.encode(name),data=enc.encode(content),crc=zipCRC(data);let local=new Uint8Array([...u32(0x04034b50),...u16(20),...u16(0x800),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(nm.length),...u16(0),...nm]);chunks.push(local,data);central.push(new Uint8Array([...u32(0x02014b50),...u16(20),...u16(20),...u16(0x800),...u16(0),...u16(0),...u16(0),...u32(crc),...u32(data.length),...u32(data.length),...u16(nm.length),...u16(0),...u16(0),...u16(0),...u16(0),...u32(0),...u32(offset),...nm]));offset+=local.length+data.length;}const cdlen=central.reduce((a,b)=>a+b.length,0);let footer=new Uint8Array([...u32(0x06054b50),...u16(0),...u16(0),...u16(files.length),...u16(files.length),...u32(cdlen),...u32(offset),...u16(0)]);return new Blob([...chunks,...central,footer],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});}
 function sheetXML(rows){function col(n){let s='';while(n>=0){s=String.fromCharCode(65+n%26)+s;n=Math.floor(n/26)-1;}return s;}return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetData>${rows.map((row,ri)=>`<row r="${ri+1}">${row.map((v,ci)=>{let addr=col(ci)+(ri+1);return typeof v==='number'&&Number.isFinite(v)?`<c r="${addr}"><v>${v}</v></c>`:`<c r="${addr}" t="inlineStr"><is><t>${xmlEsc(v)}</t></is></c>`}).join('')}</row>`).join('')}</sheetData></worksheet>`}
 function exportSheets(){let r=checkResult();if(!r)return;const land=r.land??DATA.land,ip=r.area/land*100,pea=r.water?r.profit/r.water:0;
- const sheets=[['Ringkasan',[['DSS AICROP-36','Ringkasan Optimasi'],['Mode',other?'Simulasi':'Data penelitian'],['Daerah',r.di||'DI Kening'],['Keuntungan bersih Rp',r.profit],['Luas tahunan ha',r.area],['IP persen',ip],['Kebutuhan air m3',r.water],['Produktivitas ekonomi air Rp per m3',pea],['Catatan',window.appMode==='editK'?(['Basic','Intermediate','Advanced','Penelitian K330'][r.mode||0]+' • okupansi harian'+(window.engine5.demo?' • SIMULASI':'')):window.appMode==='general'?'LP sederhana 3 musim dengan distribusi air merata 12 dasarian':'Hasil prahitung Python; checklist hanya menyaring tampilan']]],['Komoditas',[['Musim','Komoditas','Luas ha','Air m3','Keuntungan Rp'],...r.crops.filter(x=>x.area>.0001).map(x=>[x.season,x.crop,x.area,x.water,x.profit])]],['Neraca 36',[['Dasarian','Q80 m3','Kebutuhan m3','Sisa m3'],...r.temporal.map(x=>[x.period,x.q80,x.need,x.slack])]],['KK09',[['Musim','Kejadian','Dasarian','Volume m3'],...(r.kk||[]).map(x=>[x.season,x.event,x.period,x.volume])]]];
+ const sheets=[['Ringkasan',[['DSS AICROP-36','Ringkasan Optimasi'],['Mode',other?'Simulasi':'Data penelitian'],['Daerah',r.di||'DI Kening'],['Keuntungan bersih Rp',r.profit],['Luas tahunan ha',r.area],['IP persen',ip],['Kebutuhan air m3',r.water],['Produktivitas ekonomi air Rp per m3',pea],['Catatan',window.appMode==='editK'?(['Basic','Intermediate','Advanced','Penelitian'][r.mode||0]+' • okupansi harian'+(window.engine5.demo?' • SIMULASI':'')):window.appMode==='general'?'LP sederhana 3 musim dengan distribusi air merata 12 dasarian':'Hasil prahitung Python; checklist hanya menyaring tampilan']]],['Komoditas',[['Musim','Komoditas','Luas ha','Air m3','Keuntungan Rp'],...r.crops.filter(x=>x.area>.0001).map(x=>[x.season,x.crop,x.area,x.water,x.profit])]],['Neraca 36',[['Dasarian','Q80 m3','Kebutuhan m3','Sisa m3'],...r.temporal.map(x=>[x.period,x.q80,x.need,x.slack])]],['KK09',[['Musim','Kejadian','Dasarian','Volume m3'],...(r.kk||[]).map(x=>[x.season,x.event,x.period,x.volume])]]];
  if(window.appMode==='editK')sheets.push(['Input DI',[['Lahan ha',r.land],['MT I',r.dates[0],'MT II',r.dates[1],'MT III',r.dates[2]],['Musim','Tanaman','Rp/ha','Umur','Persiapan',...r.temporal.map(x=>x.period)],...r.crops.map(x=>[x.season,x.crop,x.p,x.dur,x.prep,...x.w])]]);
  if(window.engine5?.exportRows)sheets.push(...window.engine5.exportRows());const ct=`<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>${sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')}</Types>`;
  const wb=`<?xml version="1.0" encoding="UTF-8"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>${sheets.map((s,i)=>`<sheet name="${xmlEsc(s[0])}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')}</sheets></workbook>`;
@@ -385,7 +385,7 @@ function downloadBlob(blob,name){const a=document.createElement('a'),uri=URL.cre
 /* Native PDF using standard fonts and page content streams; no network/library required. */
 function pdfLatin(s){return String(s).normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/[^\x20-\x7E]/g,'-').replace(/[\\()]/g,m=>'\\'+m)}
 function downloadPDF(){let r=checkResult();if(!r)return;let land=r.land??DATA.land;
- let lines=[['DSS AICROP-36 - LAPORAN HASIL OPTIMASI',16],['Daerah: '+(r.di||'DI Kening'),10],['Mode: '+(window.appMode==='editK'?(['Basic','Intermediate','Advanced','Penelitian K330'][r.mode||0]+' - LP 36 dasarian'+(window.engine5?.demo?' - SIMULASI':'')):window.appMode==='general'?'LP Umum Sederhana':'DI Kening - keluaran Python'),10],['Keuntungan maksimum: '+money(r.profit),11],['Luas tanam tahunan: '+nf(r.area,2)+' ha',11],['IP: '+nf(r.area/land*100,2)+' %',11],['Kebutuhan air: '+nf(r.water,2)+' m3',11],['Produktivitas ekonomi air: '+money(r.water?r.profit/r.water:0)+' /m3',11],['',10],['LUAS DAN KEUNTUNGAN KOMODITAS',12]];
+ let lines=[['DSS AICROP-36 - LAPORAN HASIL OPTIMASI',16],['Daerah: '+(r.di||'DI Kening'),10],['Mode: '+(window.appMode==='editK'?(['Basic','Intermediate','Advanced','Penelitian'][r.mode||0]+' - LP 36 dasarian'+(window.engine5?.demo?' - SIMULASI':'')):window.appMode==='general'?'LP Umum Sederhana':'DI Kening - keluaran Python'),10],['Keuntungan maksimum: '+money(r.profit),11],['Luas tanam tahunan: '+nf(r.area,2)+' ha',11],['IP: '+nf(r.area/land*100,2)+' %',11],['Kebutuhan air: '+nf(r.water,2)+' m3',11],['Produktivitas ekonomi air: '+money(r.water?r.profit/r.water:0)+' /m3',11],['',10],['LUAS DAN KEUNTUNGAN KOMODITAS',12]];
  for(const x of r.crops.filter(x=>x.area>.0001))lines.push([`${x.season} | ${x.crop}: ${nf(x.area,2)} ha | ${money(x.profit)}`,10]);lines.push(['',10],['NERACA 36 DASARIAN: Q80 / kebutuhan / sisa (m3)',12]);for(const x of r.temporal)lines.push([`${x.period.padEnd(8)} | ${nf(x.q80,0)} | ${nf(x.need,0)} | ${nf(x.slack,0)}`,9]);lines.push(['',10],[window.appMode==='general'?'Catatan: Model LP umum disederhanakan; validasi lokal wajib.':'Catatan: Keluaran Python prahitung; parameter KK09 belum divalidasi.',9]);
  let pages=[],page=[],y=805;for(const [line,size] of lines){if(y<55){pages.push(page);page=[];y=805;}page.push({line,size,y});y-=(size===16?25:size===12?22:15);}if(page.length)pages.push(page);
  const objs=[];function obj(s){objs.push(s);return objs.length;}const catalog=obj(''),pagesId=obj(''),font=obj('<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>');let pageIds=[];
@@ -432,7 +432,7 @@ function modeK(){
 }
 function displayK(){
  const r=resultK;renderGeneral(r);
- $('scenarioNotice').textContent=r.di+' • LP optimal untuk profil tetap • '+nf(r.land,2)+' ha'+(other?'':' • Acuan K330 '+money(baseK.profit));
+ $('scenarioNotice').textContent=r.di+' • LP optimal untuk profil tetap • '+nf(r.land,2)+' ha'+(other?'':' • Acuan '+money(baseK.profit));
  const a=r.crops.find(x=>x.area>0),t=Math.max(0,r.temporal.findIndex(x=>x.need>0)),v=r.temporal[t],d=daysK(t);
  $('steps').hidden=false;
  $('steps').innerHTML=`<h2>Contoh perhitungan dari data aktif</h2><p><b>${v.period}</b> • ${d} hari</p>
@@ -491,7 +491,7 @@ function switchDI(next,initial=false){
  $('local').hidden=!other;$('baseline').hidden=other;
  $('region').textContent=other?'DI Lain • Data setempat':'DI Kening • Data penelitian';
  $('kRun').textContent=other?'Jalankan optimasi DI Lain':'Jalankan optimasi DI Kening';
- $('kReset').textContent=other?'Pulihkan contoh Kening':'Pulihkan data K330';
+ $('kReset').textContent=other?'Pulihkan contoh Kening':'Pulihkan data awal';
  $('localName').value='';
  const state=saved.get(other);
  if(state){
@@ -816,7 +816,7 @@ function demo5(){
 }
 form.addEventListener('click',e=>{
  const act=e.target.dataset.act;if(!act)return;
- if(act==='template'||act==='filled')return workbook5(sheets5(act==='template'),act==='template'?'Template_AICROP_V10.xlsx':'Input_AICROP_V10.xlsx');
+ if(act==='template'||act==='filled')return workbook5(sheets5(act==='template'),act==='template'?'Template_AICROP_V11.xlsx':'Input_AICROP_V11.xlsx');
  if(act==='load')return file5.click();
  if(act==='excel')return go(11);
  if(act==='water')return go(16);
@@ -910,7 +910,7 @@ function restore(source){
  try{const a=JSON.parse(source||memory.get(tag())||localStorage.getItem('aicrop-v8-'+tag()));H=a?.hydro||initH();if(a?.names)a.names.forEach(appendCrop);if(a&&a.values.length===fields().length){fields().forEach((e,i)=>{if(e.type==='checkbox')e.checked=a.values[i];else e.value=a.values[i]});$('kUnit').dataset.old=$('kUnit').value;$('kConfirm').hidden=a.review;syncK();invalidateK();if(a.solved)runK()}}catch{}
  mirror();plotQ()
 }
-function status(){
+function status(){$('state').hidden=false;
  $('areaName').textContent=$('localName').value.trim()||'Daerah Irigasi';
  $('state').textContent=resultK?'✓ Optimal':'Jalankan optimasi';$('state').classList.toggle('pending',!resultK);
  $('scenarioNotice').textContent=resultK?modes[H.mode]+(H.demo?' • SIMULASI':'')+' • '+resultK.di+'   •   '+nf(resultK.land,2)+' ha   •   '+resultK.dates.join('   /   '):'Data berubah. Buka Optimasi untuk menjalankan optimasi.';
@@ -1009,7 +1009,7 @@ function calc6(pct=0,year=false,archive=false){
  return {season,crop,i,area,p:R.profit[i],profit:area*R.profit[i],water:sumK(vol),w:vol.map((v,t)=>area?v/area:v6q[t][5+i])}
  });
  const temporal=v6q.map(row=>{const a=audit[row[0]-1];return {period:row[2],q80:a[4],need:a[5],slack:a[6]}});
- return {raw:x,audit,land:2522,crops,kk,temporal,dates:['2026-01-21','2026-05-11','2026-06-01'],di:'DI Kening • K330',status:'Optimal',area:sumK(x.slice(0,18)),profit:dot(x,R.profit),water:sumK(temporal.map(r=>r.need)),mode:3}
+ return {raw:x,audit,land:2522,crops,kk,temporal,dates:['2026-01-21','2026-05-11','2026-06-01'],di:'DI Kening',status:'Optimal',area:sumK(x.slice(0,18)),profit:dot(x,R.profit),water:sumK(temporal.map(r=>r.need)),mode:3}
 }
 
 let locked=true;
@@ -1044,17 +1044,17 @@ const compare6=r=>[['Indikator','Hasil'],...['Laba (Rp)','Luas tahunan (ha)','IP
 const allVars6=r=>[['Variabel','Hasil'],...R.labels.map((x,i)=>[x,r.raw[i]])];
 const budget6=r=>[['Dasarian','Pasokan m³','Kebutuhan m³','Sisa m³'],...r.temporal.map(x=>[x.period,x.q80,x.need,x.slack])];
 const check6=r=>[['No','Jenis','Kendala','Relasi','Batas','Terpakai','Sisa','Pelanggaran'],...r.audit];
-const refNote='Hasil penelitian DI Kening menggunakan alokasi MODEL_SOLVER untuk kalender K330 dengan 32 variabel dan 63 kendala. Hujan dan iklim disajikan sebagai data pendukung dan tidak mengubah koefisien LP.';
+const refNote='Hasil penelitian DI Kening menggunakan alokasi MODEL_SOLVER dengan 32 variabel dan 63 kendala. Hujan dan iklim disajikan sebagai data pendukung dan tidak mengubah koefisien LP.';
 const rainNote='Data wilayah 11 pos 2013–2023 bersifat sementara. Sebanyak 331 dari 396 dasarian lengkap. Tanda — menunjukkan 65 data wilayah yang tidak lengkap. Cakupan 11 pos belum dipastikan sama dengan daerah layanan. Hujan ini tidak mengubah matriks.';
 function export6(){
  const r=resultK;
- workbook5({Panduan:[['DSS AICROP-36 • DI Kening K330'],[refNote],[rainNote],['Desember dan November mengacu pada 2025. Januari–Oktober pada 2026.'],['Variabel 1–18 dalam ha, sisanya m³.'],['Koefisien tetap KK-09 tidak mencakup volume fleksibel. Lihat Matriks dan Variabel.'],['Iklim bulanan dan ETo terkoreksi adalah data pendukung. Tidak ada interpolasi menjadi pengamatan dasarian.']],Hasil:compare6(r),Luas:allocation6(r),Variabel:allVars6(r),Neraca:budget6(r),Kendala:check6(r),Parameter:[['Parameter','Nilai'],['Lahan ha',2522],...r.dates.map((x,i)=>[seasonNames[i],x]),...R.config],Ekonomi:econ6,Matriks:[['No','Jenis','Nama','Relasi','Batas',...R.labels],...R.rows],Batas:[['Nama','Laba','Bawah','Atas'],...R.labels.map((x,i)=>[x,R.profit[i],R.low[i],R.high[i]])],Q80:flow6,Debit:hist6,Hujan:rain6,R80_R50:rainStat6,Iklim:station6,ETo:eto6,Harian:daily6,W_tetap:profiles6,Sumber:[['No','Kelompok','Berkas','SHA-256'],...sourceRows]},'Penelitian_DI_Kening_V10.xlsx')
+ workbook5({Panduan:[['DSS AICROP-36 • DI Kening'],[refNote],[rainNote],['Desember dan November mengacu pada 2025. Januari–Oktober pada 2026.'],['Variabel 1–18 dalam ha, sisanya m³.'],['Koefisien tetap KK-09 tidak mencakup volume fleksibel. Lihat Matriks dan Variabel.'],['Iklim bulanan dan ETo terkoreksi adalah data pendukung. Tidak ada interpolasi menjadi pengamatan dasarian.']],Hasil:compare6(r),Luas:allocation6(r),Variabel:allVars6(r),Neraca:budget6(r),Kendala:check6(r),Parameter:[['Parameter','Nilai'],['Lahan ha',2522],...r.dates.map((x,i)=>[seasonNames[i],x]),...R.config],Ekonomi:econ6,Matriks:[['No','Jenis','Nama','Relasi','Batas',...R.labels],...R.rows],Batas:[['Nama','Laba','Bawah','Atas'],...R.labels.map((x,i)=>[x,R.profit[i],R.low[i],R.high[i]])],Q80:flow6,Debit:hist6,Hujan:rain6,R80_R50:rainStat6,Iklim:station6,ETo:eto6,Harian:daily6,W_tetap:profiles6,Sumber:[['No','Kelompok','Berkas','SHA-256'],...sourceRows]},'Penelitian_DI_Kening_V10.xlsx')
 }
 const head6='<div class="row5">'+button6('Data sumber','sources')+button6('Hasil Optimasi','results')+button6('Edit Data','edit8')+'</div>';
 const allocation6=r=>[['Musim dan tanaman','Luas hasil (ha)'],...r.crops.filter(x=>x.area>.00001).map(x=>[R.labels[x.i],x.area])];
 function renderResearch(){
  const r=resultK;
- $('areaName').textContent='DI Kening';$('state').textContent='K330';$('state').classList.remove('pending');
+ $('areaName').textContent='DI Kening';$('state').hidden=true;$('state').textContent='';$('state').classList.remove('pending');
  $('storeState').textContent='Penelitian • pilih Edit Data';
  const active=[0,7,8,12,10].includes(page);
  form.hidden=!active;research.hidden=active;out.classList.add('locked6');
@@ -1063,7 +1063,7 @@ function renderResearch(){
    tools.innerHTML=head6;
    updateHome();
    overview.querySelector('.ovtop strong').textContent='DI Kening · Penelitian';
-   overview.querySelector('.ovtop small').textContent='2.522 ha • Kalender K330 • 36 dasarian • pilih Edit Data';
+   overview.querySelector('.ovtop small').textContent='2.522 ha • 36 dasarian • pilih Edit Data';
    overview.querySelector('.ovtop button').textContent='Hasil penelitian →';
    const nums=overview.querySelectorAll('.ovmetrics b');
    nums[0].textContent='2.522 ha';nums[1].textContent=qmatch+' / 36';nums[2].textContent=v6q.filter(x=>!x[4]).length+' dasarian';nums[3].textContent='3 / 6';
@@ -1072,26 +1072,26 @@ function renderResearch(){
    overview.querySelectorAll('.ovcard button').forEach((el,m)=>el.innerHTML='<b>'+seasonNames[m]+'</b> '+r.dates[m].split('-').reverse().join('/')+' <span>'+archived6.crops.filter(x=>x.season===seasonNames[m]&&x.area>.00001).length+' terpilih</span>');
  }
  if(page===7||page===8){
-   displayK();$('scenarioNotice').textContent='DI Kening · K330 • Hasil penelitian • 2.522 ha • 21 Jan / 11 Mei / 1 Jun 2026';
+   displayK();$('scenarioNotice').textContent='DI Kening • Hasil penelitian • 2.522 ha • 21 Jan / 11 Mei / 1 Jun 2026';
    $('kkTable').innerHTML=tb(['MT','Kejadian','Dasarian','m³'],r.kk.map(x=>'<tr><td>'+x.season+'</td><td>'+x.event+'</td><td>'+x.period+'</td>'+valCell(x.volume,3)+'</tr>'));
 
 
  }
- if(page===10){if(!$('formula6')){const z=node('div',info5('K330 memakai W tetap untuk tanaman selain KK-09. Untuk setiap kejadian KK-09, jumlah volume pada dasarian yang diizinkan sama dengan koefisien kejadian × luas. Air awal 8,333 m³/ha sudah termasuk dalam 900 m³/ha. Persamaan hidroklimat berikut berlaku pada simulasi.'));z.id='formula6';$('rumus').prepend(z)}$('formula6').hidden=false}
+ if(page===10){if(!$('formula6')){const z=node('div',info5('Model memakai W tetap untuk tanaman selain KK-09. Untuk setiap kejadian KK-09, jumlah volume pada dasarian yang diizinkan sama dengan koefisien kejadian × luas. Air awal 8,333 m³/ha sudah termasuk dalam 900 m³/ha. Persamaan hidroklimat berikut berlaku pada simulasi.'));z.id='formula6';$('rumus').prepend(z)}$('formula6').hidden=false}
  return
  }
  let content='';
  switch(page){
- case 1:content='<h2>DI Kening • Kabupaten Tuban</h2>'+info5(refNote)+tab6([['Parameter','Nilai'],['Luas fisik','2.522 ha'],['Kalender','K330'],['Awal MT I / II / III','21 Januari / 11 Mei / 1 Juni 2026'],['Horizon','November 2025 – Oktober 2026'],...R.config.filter(x=>x[1]!=null)])+fold6('Berkas sumber dan sidik digital',tab6([['No','Kelompok','Berkas','SHA-256'],...sourceRows]))+info5('Untuk mengganti wilayah atau mengedit parameter, pilih Simulasi.');break;
+ case 1:content='<h2>DI Kening • Kabupaten Tuban</h2>'+info5(refNote)+tab6([['Parameter','Nilai'],['Luas fisik','2.522 ha'],['Awal MT I / II / III','21 Januari / 11 Mei / 1 Juni 2026'],['Horizon','November 2025 – Oktober 2026'],...R.config.filter(x=>x[1]!=null)])+fold6('Berkas sumber dan sidik digital',tab6([['No','Kelompok','Berkas','SHA-256'],...sourceRows]))+info5('Untuk mengganti wilayah atau mengedit parameter, pilih Simulasi.');break;
  case 2:content=info5(qmatch+'/36 volume cocok dengan riwayat debit 2006–2016. Metode menggunakan interpolasi Weibull Q80 dan durasi setiap dasarian.')+graph5(flow6.slice(1).map(x=>x[2]),'m³/detik')+tab6(flow6,6)+fold6('Debit 11 tahun • m³/detik',tab6(hist6,6));break;
  case 13:content=info5(rainNote)+tab6(rainStat6)+fold6('Lihat seluruh 396 catatan • 11 pos',tab6(rain6));break;
  case 14:content=info5('Rekap iklim Tuban 2018–2023 • 72 bulan. Kecepatan angin disajikan sesuai rekap. Ketinggian alat belum terverifikasi. Data bulanan tidak disalin sebagai pengamatan dasarian.')+tab6(station6);break;
  case 15:content=info5('ETo audit berasal dari hari yang tercatat untuk padi dan semangka. Tabel 4.18 merupakan seri koreksi terpisah. Tanda — berarti bulan tersebut tidak tercakup dalam audit harian.')+tab6(eto6)+fold6('Audit harian Kc, ETc, Re dan NFR',tab6(daily6));break;
  case 3:content=info5('MT I terkunci untuk padi 2.522 ha. MT II–III menyediakan enam pilihan tiap musim. Batas atas menunjukkan kelayakan sebagai variabel, bukan luas yang pasti ditanami.')+tab6(allocation6(r))+fold6('Seluruh batas luas dan laba',tab6(econ6))+fold6('Kc dan perhitungan harian • 230 catatan',tab6(daily6));break;
- case 4:content=tab6([['Musim','Tanam','Komoditas terpilih'],...seasonNames.map((s,m)=>[s,r.dates[m],archived6.crops.filter(x=>x.season===s&&x.area>.00001).map(x=>x.crop).join(', ')])])+info5('Kalender penelitian K330 tetap. Batas lahan diperiksa pada 16 baris okupansi dari matriks.')+tab6(check6(r).filter((x,i)=>!i||x[1]==='Okupansi'));break;
+ case 4:content=tab6([['Musim','Tanam','Komoditas terpilih'],...seasonNames.map((s,m)=>[s,r.dates[m],archived6.crops.filter(x=>x.season===s&&x.area>.00001).map(x=>x.crop).join(', ')])])+info5('Kalender penelitian tetap. Batas lahan diperiksa pada 16 baris okupansi dari matriks.')+tab6(check6(r).filter((x,i)=>!i||x[1]==='Okupansi'));break;
  case 5:content=info5('18 koefisien keuntungan bersih per hektare dan batas luas dari MODEL_SOLVER. Biaya, produksi dan harga rinci tidak diturunkan balik dari keuntungan.')+tab6(econ6);break;
  case 16:content=info5('Air bruto di titik pengambilan • efisiensi 65% sudah masuk dalam W. Persiapan padi KP-01 selama 30 hari, S = 250 mm, perkolasi 2 mm/hari dan WLR 100 mm/musim. KK-09 memakai volume fleksibel tersendiri.')+tab6([['Kombinasi','W tetap m³/ha','Air fleksibel m³/ha'],...r.crops.map((x,i)=>[R.labels[i],sumK(v6q.map(v=>v[5+i])),[11,17].includes(i)?900:0])])+fold6('W tetap per dasarian • m³/ha',tab6(profiles6,6))+fold6('Jadwal KK-09 • volume m³',tab6(allVars6(r).filter((x,i)=>!i||i>18)))+fold6('Data harian LP • mm/hari dan m³/ha/hari',tab6(daily6));break;
- case 6:content='<h2>Model optimasi · K330</h2>'+info5(refNote)+button6('Lihat hasil','results')+fold6('32 variabel • luas ha dan volume m³',tab6(allVars6(r),6))+fold6('63 kendala dan residual',tab6(check6(r),6));break;
+ case 6:content='<h2>Model optimasi</h2>'+info5(refNote)+button6('Lihat hasil','results')+fold6('32 variabel • luas ha dan volume m³',tab6(allVars6(r),6))+fold6('63 kendala dan residual',tab6(check6(r),6));break;
  case 9:content=info5('Penurunan Q80 Juni–Oktober. Skenario menggunakan kalender tetap dan alokasi KK-09 fleksibel.')+tab6([['Penurunan','Laba Rp','Luas ha','IP %'],...[0,10,20,30,40,50].map(n=>{try{const v=n?calc6(n):archived6;return [n+'%',v.profit,v.area,100*v.area/2522]}catch(e){return [n+'%',e.message,'—','—']}})],2);break;
  case 11:content='<h2>Laporan hasil penelitian</h2>'+info5('Excel memuat data sumber, matriks dan hasil optimasi. PDF memuat hasil dan neraca air.')+'<div class="row5">'+button6('Unduh Excel penelitian','download')+button6('Unduh PDF','pdf')+'</div>'+tab6(compare6(r),2);break;
  }
